@@ -16,7 +16,7 @@ def evaluate(agent, episodes: int = 100, seed: int =10000) ->dict:
             total += float(reward)
             done = terminated or truncated
 
-            returns.append(total)
+        returns.append(total)
 
     env.close()
     return {"mean": float(np.mean(returns)),
