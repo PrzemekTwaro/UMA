@@ -27,6 +27,26 @@ Wyniki trafiają do `results/demo/`. Parametry treningu można zmienić:
 make train ARGS="--alpha 0.5 --bins 3 3 6 6"
 ```
 
+## Eksperymenty z raportu
+
+```bash
+cd src
+uv run python -m experiments.e1_discretization    # E1: siatki i zakresy
+uv run python -m experiments.e2_hyperparameters   # E2: α, γ, ε
+uv run python -m experiments.visualize            # mapa polityki i GIF-y
+```
+
+E1 i E2 to po 50 treningów i trwają po kilka minut. Opcja `--quick` robi krótką próbę i zapisuje ją w `results/demo/`.
+
+W `results/e1` i `results/e2` są:
+
+- `summary.csv` – średnia i odchylenie standardowe między ziarnami
+- `<konfiguracja>.json` – parametry, wersje bibliotek i metryki dla każdego ziarna
+- `<konfiguracja>.npz` – wyniki i liczba kroków po każdym epizodzie
+- `*.png` – krzywe uczenia
+
+`results/best_q_agent.npz` to najlepszy agent z E2, a `results/visuals` zawiera mapę polityki i nagrania.
+
 Nową bibliotekę dodaje `uv add nazwa`.
 
 ## Struktura
