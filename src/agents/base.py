@@ -1,6 +1,7 @@
 """Wspólna abstrakcja agenta. Implementują ją Q-Learning i DQN."""
 
 from abc import ABC, abstractmethod
+from pathlib import Path
 
 import numpy as np
 
@@ -28,3 +29,11 @@ class Agent(ABC):
 
     def end_episode(self) -> None:
         """Wywoływane po każdym epizodzie treningu, np. żeby zmniejszyć epsilon."""
+
+    @abstractmethod
+    def config(self) -> dict:
+        """Zwraca wszystkie parametry agenta. Trafiają do pliku z wynikami."""
+
+    @abstractmethod
+    def save(self, path: Path) -> None:
+        """Zapisuje wytrenowanego agenta do pliku."""

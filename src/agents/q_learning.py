@@ -71,7 +71,7 @@ class QLearningAgent(Agent):
         }
 
     def save(self, path: Path) -> None:
-        np.savez(path, q_table=self.q_table, config=json.dumps(self.config()))
+        np.savez_compressed(path, q_table=self.q_table, config=json.dumps(self.config()))
 
     @classmethod
     def load(cls, path: Path) -> "QLearningAgent":
