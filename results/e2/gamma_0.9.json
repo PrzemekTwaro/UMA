@@ -1,0 +1,85 @@
+{
+  "name": "gamma_0.9",
+  "agent": {
+    "bins": [
+      1,
+      1,
+      6,
+      12
+    ],
+    "limits": [
+      2.4,
+      3.0,
+      0.2095,
+      5.0
+    ],
+    "dense": false,
+    "learning_rate": 0.1,
+    "learning_rate_decay": 1.0,
+    "learning_rate_min": 0.01,
+    "discount_factor": 0.9,
+    "epsilon": 1.0,
+    "epsilon_decay": 0.99,
+    "epsilon_min": 0.01
+  },
+  "episodes": 5000,
+  "max_steps": null,
+  "versions": {
+    "python": "3.12.3",
+    "gymnasium": "1.2.3",
+    "numpy": "2.4.1",
+    "matplotlib": "3.10.8"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "eval_mean": 500.0,
+      "eval_std": 0.0,
+      "last_100_mean": 483.19,
+      "solved_episode": 4928,
+      "solved_step": 1044655,
+      "total_steps": 1079292,
+      "train_time_s": 14.7
+    },
+    {
+      "seed": 1,
+      "eval_mean": 500.0,
+      "eval_std": 0.0,
+      "last_100_mean": 171.81,
+      "solved_episode": 1444,
+      "solved_step": 378652,
+      "total_steps": 1097578,
+      "train_time_s": 15.09
+    },
+    {
+      "seed": 2,
+      "eval_mean": 488.49,
+      "eval_std": 58.08467870273537,
+      "last_100_mean": 214.07,
+      "solved_episode": 1190,
+      "solved_step": 241794,
+      "total_steps": 1000909,
+      "train_time_s": 12.04
+    },
+    {
+      "seed": 3,
+      "eval_mean": 344.65,
+      "eval_std": 68.84625988388912,
+      "last_100_mean": 277.88,
+      "solved_episode": 2199,
+      "solved_step": 419238,
+      "total_steps": 1122735,
+      "train_time_s": 15.47
+    },
+    {
+      "seed": 4,
+      "eval_mean": 500.0,
+      "eval_std": 0.0,
+      "last_100_mean": 410.43,
+      "solved_episode": 1208,
+      "solved_step": 288881,
+      "total_steps": 1326433,
+      "train_time_s": 15.88
+    }
+  ]
+}
