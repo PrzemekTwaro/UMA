@@ -40,3 +40,8 @@ e2: check-uv ## E2: alfa, gamma, epsilon
 
 visuals: check-uv ## Mapa polityki i nagrania GIF
 	$(RUN) experiments.visualize
+
+.PHONY: dqn-lr
+
+dqn-lr: check-uv ## DQN: dobór lr
+	$(RUN) experiments.dqn_lr $(ARGS)

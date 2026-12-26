@@ -27,7 +27,7 @@ from training import evaluate, train
 SEEDS = (0, 1, 2, 3, 4)
 SOLVED_SCORE = 475
 WINDOW = 100
-LIBRARIES = ("gymnasium", "numpy", "matplotlib")
+LIBRARIES = ("gymnasium", "numpy", "matplotlib", "torch")
 
 
 @dataclass(frozen=True)
@@ -42,6 +42,7 @@ class Result:
     config: Config
     runs: list[dict]  # metryki dla każdego ziarna
     curves: list[np.ndarray]  # wyniki kolejnych epizodów dla każdego ziarna
+    steps: list[np.ndarray] = field(default_factory=list)  # suma kroków po epizodzie
 
     @property
     def scores(self) -> list[float]:
@@ -129,7 +130,8 @@ def run_experiment(
             arrays[f"steps_{seed}"] = np.array(history.steps, dtype=np.int32)
         np.savez_compressed(out_dir / f"{config.name}.npz", **arrays)
         curves = [np.array(history.returns) for _, _, history in outputs]
-        results[config.name] = Result(config, runs, curves)
+        steps = [np.array(history.steps) for _, _, history in outputs]
+        results[config.name] = Result(config, runs, curves, steps)
 
     write_summary(results, out_dir / "summary.csv")
     return results
@@ -185,6 +187,38 @@ def plot_curves(results: list[Result], title: str, path: Path) -> None:
     ax.set(
         title=title,
         xlabel="epizod",
+        ylabel=f"średni wynik z ostatnich {WINDOW} epizodów",
+        ylim=(0, 510),
+    )
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncols=2, frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    print(f"wykres: {path}")
+
+
+def plot_curves_by_steps(results: list[Result], title: str, path: Path) -> None:
+    """Jak plot_curves, ale na osi X są kroki środowiska.
+
+    Przy limicie kroków każde ziarno ma inną liczbę epizodów, więc krzywe
+    przeliczamy na wspólną siatkę kroków.
+    """
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for result in results:
+        x = np.linspace(0, min(steps[-1] for steps in result.steps), 500)
+        curves = np.array(
+            [
+                np.interp(x, steps, moving_average(curve, WINDOW))
+                for steps, curve in zip(result.steps, result.curves)
+            ]
+        )
+        mean, std = curves.mean(axis=0), curves.std(axis=0)
+        (line,) = ax.plot(x, mean, label=result.config.label)
+        ax.fill_between(x, mean - std, mean + std, color=line.get_color(), alpha=0.15)
+    ax.axhline(SOLVED_SCORE, color="gray", linestyle=":", label=f"próg {SOLVED_SCORE}")
+    ax.set(
+        title=title,
+        xlabel="krok środowiska",
         ylabel=f"średni wynik z ostatnich {WINDOW} epizodów",
         ylim=(0, 510),
     )
