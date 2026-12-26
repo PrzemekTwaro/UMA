@@ -36,7 +36,8 @@ class QLearningAgent(Agent):
             return int(self.rng.integers(self.n_actions))
         values = self.q_table[self.discretizer(state)]
         # Przy remisie losujemy, żeby pusta tablica nie dawała zawsze akcji 0.
-        return int(self.rng.choice(np.flatnonzero(values == values.max())))
+        best = np.flatnonzero(values == values.max())
+        return int(best[0] if len(best) == 1 else self.rng.choice(best))
 
     def update(self, state, action, reward, next_state, terminated):
         cell = (*self.discretizer(state), action)

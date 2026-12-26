@@ -1,5 +1,7 @@
 """Zamiana ciągłego stanu na indeks komórki w tablicy Q."""
 
+from bisect import bisect_right
+
 import numpy as np
 
 # Zakresy robocze: x, x_dot, theta, theta_dot. Wartości spoza zakresu
@@ -27,10 +29,9 @@ class Discretizer:
             inner = np.linspace(-1, 1, n + 1)[1:-1]
             if self.dense and i >= 2:
                 inner = np.sign(inner) * inner**2
-            self.edges.append(inner * limit)
+            self.edges.append((inner * limit).tolist())
 
     def __call__(self, state) -> tuple[int, ...]:
         return tuple(
-            int(np.searchsorted(edges, value, side="right"))
-            for edges, value in zip(self.edges, state)
+            bisect_right(edges, value) for edges, value in zip(self.edges, state)
         )
