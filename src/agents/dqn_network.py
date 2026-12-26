@@ -10,7 +10,6 @@ class DQN_Network(nn.Module):
             nn.ReLU(),
             nn.Linear(hidden, hidden),
             nn.ReLU(),
-            nn.Dropout(p=0.2),
             nn.Linear(hidden, 2)
         )
 
