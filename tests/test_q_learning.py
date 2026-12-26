@@ -34,6 +34,20 @@ def test_epsilon_stops_at_minimum():
     assert agent.epsilon == 0.1
 
 
+def test_learning_rate_is_constant_unless_decay_is_set():
+    constant = make_agent(learning_rate=0.005)
+    decaying = make_agent(
+        learning_rate=0.5, learning_rate_decay=0.5, learning_rate_min=0.1
+    )
+    rates = []
+    for _ in range(4):
+        constant.end_episode()
+        decaying.end_episode()
+        rates.append(decaying.learning_rate)
+    assert constant.learning_rate == 0.005
+    assert rates == [0.25, 0.125, 0.1, 0.1]
+
+
 def test_save_and_load(tmp_path):
     agent = make_agent(learning_rate=0.3)
     agent.update(STATE, 1, 1.0, STATE, False)

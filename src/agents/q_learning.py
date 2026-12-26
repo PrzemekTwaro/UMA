@@ -15,6 +15,8 @@ class QLearningAgent(Agent):
         discretizer: Discretizer,
         n_actions: int = 2,
         learning_rate: float = 0.1,
+        learning_rate_decay: float = 1.0,
+        learning_rate_min: float = 0.01,
         discount_factor: float = 0.99,
         epsilon: float = 1.0,
         epsilon_decay: float = 0.99,
@@ -24,6 +26,8 @@ class QLearningAgent(Agent):
         self.discretizer = discretizer
         self.n_actions = n_actions
         self.learning_rate = learning_rate
+        self.learning_rate_decay = learning_rate_decay
+        self.learning_rate_min = learning_rate_min
         self.discount_factor = discount_factor
         self.epsilon = epsilon
         self.epsilon_decay = epsilon_decay
@@ -46,6 +50,10 @@ class QLearningAgent(Agent):
         self.q_table[cell] += self.learning_rate * (target - self.q_table[cell])
 
     def end_episode(self):
+        if self.learning_rate_decay < 1:
+            self.learning_rate = max(
+                self.learning_rate_min, self.learning_rate * self.learning_rate_decay
+            )
         self.epsilon = max(self.epsilon_min, self.epsilon * self.epsilon_decay)
 
     def config(self) -> dict:
@@ -54,6 +62,8 @@ class QLearningAgent(Agent):
             "limits": self.discretizer.limits,
             "dense": self.discretizer.dense,
             "learning_rate": self.learning_rate,
+            "learning_rate_decay": self.learning_rate_decay,
+            "learning_rate_min": self.learning_rate_min,
             "discount_factor": self.discount_factor,
             "epsilon": self.epsilon,
             "epsilon_decay": self.epsilon_decay,
