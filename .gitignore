@@ -1,1 +1,6 @@
 uma_venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+results/demo/
+.venv/
