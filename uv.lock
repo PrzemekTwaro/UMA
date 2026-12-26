@@ -623,6 +623,7 @@ dependencies = [
     { name = "gymnasium", extra = ["classic-control"] },
     { name = "matplotlib" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "pygame" },
 ]
 
@@ -636,6 +637,7 @@ requires-dist = [
     { name = "gymnasium", extras = ["classic-control"], specifier = "==1.2.3" },
     { name = "matplotlib", specifier = "==3.10.8" },
     { name = "numpy", specifier = "==2.4.1" },
+    { name = "pillow", specifier = "==13.0.0" },
     { name = "pygame", specifier = "==2.6.1" },
 ]
 

@@ -61,7 +61,7 @@ def evaluate(
     agent: Agent, seed: int, episodes: int = 100, render: bool = False
 ) -> list[float]:
     """Gra bez losowych ruchów i bez uczenia. Zwraca wynik każdego epizodu."""
-    env = make_env(render)
+    env = make_env("human" if render else None)
     returns = []
     for episode in range(episodes):
         state, _ = env.reset(seed=EVAL_SEED_OFFSET + seed if episode == 0 else None)

@@ -4,7 +4,7 @@ from environment import make_env
 
 
 def main() -> None:
-    env = make_env(render=True)
+    env = make_env("human")
     for episode in range(1, 6):
         env.reset(seed=episode)
         env.action_space.seed(episode)

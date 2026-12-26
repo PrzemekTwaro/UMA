@@ -7,6 +7,7 @@ import numpy as np
 RESULTS_DIR = Path(__file__).resolve().parents[2] / "results"
 DEMO_DIR = RESULTS_DIR / "demo"
 AGENT_PATH = DEMO_DIR / "agent.npz"
+BEST_Q_AGENT_PATH = RESULTS_DIR / "best_q_agent.npz"
 
 
 def moving_average(values, window: int = 100) -> np.ndarray:
