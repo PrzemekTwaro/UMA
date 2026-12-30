@@ -1,0 +1,3 @@
+config,eval_mean,eval_std,last_100_mean,solved_seeds,solved_episode_mean,solved_step_mean,train_time_s
+lr_0.0003,366.3,174.2,252.3,2/10,1232,184294,324.4
+lr_0.0001,458.2,109.8,397.0,6/10,953,160857,301.3
