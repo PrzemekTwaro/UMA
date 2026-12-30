@@ -45,3 +45,8 @@ visuals: check-uv ## Mapa polityki i nagrania GIF
 
 dqn-lr: check-uv ## DQN: dobór lr
 	$(RUN) experiments.dqn_lr $(ARGS)
+
+.PHONY: e3
+
+e3: check-uv ## E3: ablacje i parametry DQN
+	$(RUN) experiments.e3_dqn $(ARGS)
