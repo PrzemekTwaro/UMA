@@ -50,3 +50,8 @@ dqn-lr: check-uv ## DQN: dobór lr
 
 e3: check-uv ## E3: ablacje i parametry DQN
 	$(RUN) experiments.e3_dqn $(ARGS)
+
+.PHONY: e3-mse
+
+e3-mse: check-uv ## E3: ablacje DQN z MSE (po e3)
+	$(RUN) experiments.e3_mse $(ARGS)

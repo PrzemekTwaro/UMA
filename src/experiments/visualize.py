@@ -1,4 +1,4 @@
-"""Mapa polityki i nagrania GIF dla najlepszego agenta tablicowego z E2."""
+"""Mapa polityki agenta tablicowego z E2 i nagrania GIF (także DQN z E3)."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -7,9 +7,10 @@ from matplotlib.patches import Patch
 from PIL import Image
 
 from agents.base import Agent
+from agents.dqn import DQNAgent
 from agents.q_learning import QLearningAgent
 from environment import make_env
-from experiments.common import BEST_Q_AGENT_PATH, RESULTS_DIR
+from experiments.common import BEST_DQN_AGENT_PATH, BEST_Q_AGENT_PATH, RESULTS_DIR
 from training import EVAL_SEED_OFFSET
 
 OUT_DIR = RESULTS_DIR / "visuals"
@@ -99,6 +100,12 @@ def main() -> None:
     untrained = QLearningAgent(agent.discretizer, epsilon=1.0, seed=0)
     record_gif(untrained, OUT_DIR / "untrained.gif", greedy=False)
     record_gif(agent, OUT_DIR / "trained.gif", greedy=True)
+
+    if BEST_DQN_AGENT_PATH.exists():
+        dqn = DQNAgent.load(BEST_DQN_AGENT_PATH)
+        record_gif(dqn, OUT_DIR / "trained_dqn.gif", greedy=True)
+    else:
+        print("Brak agenta DQN, pomijam nagranie. Najpierw uruchom: make e3")
 
 
 if __name__ == "__main__":
