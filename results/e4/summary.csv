@@ -1,0 +1,4 @@
+config,eval_mean,eval_std,last_100_mean,solved_seeds,solved_episode_mean,solved_step_mean,train_time_s
+q_learning,500.0,0.0,481.7,5/5,416,104255,4.3
+dqn,494.1,11.7,455.9,5/5,857,124622,506.3
+dqn_sb3,476.6,44.4,414.8,4/5,931,142423,561.5
