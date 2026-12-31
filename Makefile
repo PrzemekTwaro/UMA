@@ -55,3 +55,8 @@ e3: check-uv ## E3: ablacje i parametry DQN
 
 e3-mse: check-uv ## E3: ablacje DQN z MSE (po e3)
 	$(RUN) experiments.e3_mse $(ARGS)
+
+.PHONY: e4
+
+e4: check-uv ## E4: Q-Learning, własny DQN i DQN z SB3
+	$(RUN) experiments.e4_comparison $(ARGS)

@@ -22,12 +22,12 @@ import numpy as np
 
 from agents.base import Agent
 from experiments.common import DEMO_DIR, RESULTS_DIR, moving_average
-from training import evaluate, train
+from training import History, evaluate, train
 
 SEEDS = (0, 1, 2, 3, 4)
 SOLVED_SCORE = 475
 WINDOW = 100
-LIBRARIES = ("gymnasium", "numpy", "matplotlib", "torch")
+LIBRARIES = ("gymnasium", "numpy", "matplotlib", "torch", "stable-baselines3")
 
 
 @dataclass(frozen=True)
@@ -57,11 +57,11 @@ def first_solved(returns, threshold=SOLVED_SCORE, window=WINDOW) -> int | None:
     return int(hits[0]) + window if len(hits) else None
 
 
-def run_seed(make_agent, params, seed, episodes, max_steps, agent_path):
+def run_seed(make_agent, params, seed, episodes, max_steps, agent_path, train_fn=train):
     agent = make_agent(params, seed)
     config = agent.config()  # przed treningiem, bo epsilon i alfa maleją
     start = time.perf_counter()
-    history = train(agent, episodes, seed, max_steps)
+    history = train_fn(agent, episodes, seed, max_steps)
     train_time = time.perf_counter() - start
     scores = evaluate(agent, seed)
     agent.save(agent_path)
@@ -88,8 +88,10 @@ def run_experiment(
     max_steps: int | None = None,
     seeds=SEEDS,
     jobs: int | None = None,
+    train_fn: Callable[..., History] = train,
 ) -> dict[str, Result]:
-    """make_agent musi być zwykłą funkcją modułu, bo trafia do innych procesów."""
+    """make_agent i train_fn muszą być zwykłymi funkcjami modułu, bo trafiają
+    do innych procesów."""
     agents_dir = out_dir / "agents"
     agents_dir.mkdir(parents=True, exist_ok=True)
     done = {}
@@ -99,7 +101,8 @@ def run_experiment(
             for seed in seeds:
                 path = agents_dir / f"{config.name}_seed{seed}.npz"
                 future = pool.submit(
-                    run_seed, make_agent, config.params, seed, episodes, max_steps, path
+                    run_seed, make_agent, config.params, seed, episodes, max_steps,
+                    path, train_fn,
                 )
                 futures[future] = (config.name, seed)
         for i, future in enumerate(as_completed(futures), 1):
